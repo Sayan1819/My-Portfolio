@@ -173,7 +173,6 @@ h1.display{font-weight:500;letter-spacing:-.045em;line-height:.95;font-size:clam
 .trait h4{font-size:16px;font-weight:600}.trait p{font-size:13px;color:var(--muted)}
 
 /* SECTION BACKGROUNDS */
-.systems{background:var(--panel)}
 .models{background:var(--panel-2)}
 .minfo{margin-top:22px}
 .minfo .mono{color:var(--muted)}
@@ -374,22 +373,10 @@ h1.display{font-weight:500;letter-spacing:-.045em;line-height:.95;font-size:clam
 
 <!-- ===== END: FEATURED GAMES (slider) ===== -->
 
-<!-- ===== START: GAMEPLAY SYSTEMS (slider) ===== -->
-<section class="sec systems" id="systems">
-  <div class="wrap">
-    <div class="eyebrow mono"><b>03</b><hr><span class="lime">Gameplay systems</span></div>
-    <h2 class="display reveal">Building the<br><span class="lime">feel</span> of play.</h2>
-    <p class="sub reveal d1">Experiments, prototypes, and systems made while learning Unreal Engine 5.</p>
-    <div id="systemsShow"></div>
-  </div>
-</section>
-
-<!-- ===== END: GAMEPLAY SYSTEMS (slider) ===== -->
-
 <!-- ===== START: 3D MODELS (slider) ===== -->
 <section class="sec models" id="models">
   <div class="wrap">
-    <div class="eyebrow mono"><b>04</b><hr><span class="lime">3D models</span></div>
+    <div class="eyebrow mono"><b>03</b><hr><span class="lime">3D models</span></div>
     <h2 class="display reveal">Objects<br><span class="lime">with</span><br>presence.</h2>
     <p class="sub reveal d1">Studies in shape, surface, and atmosphere. Drag to rotate, scroll or pinch to zoom.</p>
     <div class="grid">
@@ -418,17 +405,15 @@ h1.display{font-weight:500;letter-spacing:-.045em;line-height:.95;font-size:clam
 <!-- ===== START: SKILLS ===== -->
 <section class="sec skills" id="skills">
   <div class="wrap">
-    <div class="eyebrow mono"><b>05</b><hr>Skills / tools</div>
+    <div class="eyebrow mono"><b>04</b><hr>Skills / tools</div>
     <h2 class="display reveal">The current<br><span class="lime">toolkit.</span></h2>
     <div class="chips">
       <span class="chip reveal">Unreal Engine 5 <small>01</small></span>
       <span class="chip reveal d1">Blueprint Visual Scripting <small>02</small></span>
       <span class="chip reveal d1">Blender <small>03</small></span>
       <span class="chip reveal d2">3D Modeling <small>04</small></span>
-      <span class="chip reveal d2">Gameplay Mechanics <small>05</small></span>
-      <span class="chip reveal d3">Level Design <small>06</small></span>
-      <span class="chip reveal d3">Basic UI/UX Design <small>07</small></span>
-      <span class="chip reveal d3">UE5 C++ (learning) <small>08</small></span>
+      <span class="chip reveal d3">Basic UI/UX Design <small>05</small></span>
+      <span class="chip reveal d3">UE5 C++ (learning) <small>06</small></span>
     </div>
     <div class="note reveal"><i></i><span>No percentages. No inflated claims. Just the tools I'm actively learning and using.</span></div>
   </div>
@@ -439,7 +424,7 @@ h1.display{font-weight:500;letter-spacing:-.045em;line-height:.95;font-size:clam
 <!-- ===== START: CONTACT ===== -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="top mono"><span>06</span><span>Available for<br>creative connections</span></div>
+    <div class="top mono"><span>05</span><span>Available for<br>creative connections</span></div>
     <h2 class="display reveal">Let's make<br><span class="lime">something.</span></h2>
     <p class="reveal d1">Have a project, a question, or just want to talk games? Reach out — I'd love to hear from you.</p>
     <a class="mail reveal d2" id="mailLink" href="#"><span id="mailText"></span> <span>↗</span></a>
@@ -582,34 +567,6 @@ window.SITE = {
   /* ################ FEATURED GAMES — END ################ */
 
 
-  /* ################ GAMEPLAY SYSTEMS — START ################ */
-  systems: [
-
-    /* ----- SYSTEM 01 (PLACEHOLDER, video preview) — START ----- */
-    {
-      title: "Telekinetic Grab & Throw",
-      tag: "C++",
-      summary: "Grab physics objects with a telekinetic pull and throw them at targets, inspired by Control.",
-      media: { type: "video", src: "Gameplay mechanics/Telekinetic.mp4" },
-      facts: [["Engine", "Unreal Engine 5"], ["Language", "C++"], ["Status", "Prototype"]],
-      overview: [
-       "A telekinetic grab-and-throw mechanic inspired by Control. The player aims at a physics object, pulls it into the air in front of them, then throws it in the direction they are looking."
-      ],
-      highlights: [
-       "Aim at a physics object and grab it from a distance",
-       "The object floats in front of the player while held",
-       "Throw it in the aim direction with physics-driven force",
-       "Built in Unreal Engine 5 as a reusable gameplay prototype"
-     ],
-      gallery: [],
-      links: []
-    },
-    /* ----- SYSTEM 01 — END ----- */
-    
-  ],
-  /* ################ GAMEPLAY SYSTEMS — END ################ */
-
-
   /* ################ 3D MODELS (.fbx files go in assets/models/) — START ################ */
   models: [
 
@@ -747,7 +704,7 @@ window.ModelViewer = {
   $('navHost').outerHTML =
     '<header class="nav" id="nav"><a href="#top" class="brand"><span class="logo">SM</span> Sayan Mandal</a>' +
     '<button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button></header>' +
-    '<nav class="menu" id="menu"><a href="#about">About</a><a href="#game">Featured Game</a><a href="#systems">Gameplay Systems</a>' +
+    '<nav class="menu" id="menu"><a href="#about">About</a><a href="#game">Featured Game</a>' +
     '<a href="#models">3D Models</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>';
   const nav = $('nav'), burger = $('burger'), menu = $('menu');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), {passive:true});
@@ -829,7 +786,6 @@ window.ModelViewer = {
     return el;
   }
   showcase($('gamesShow'), S.games, (it,i) => slide('game', it, i));
-  showcase($('systemsShow'), S.systems, (it,i) => slide('system', it, i));
 
   /* ---------- home: 3D models showcase ---------- */
   const models = S.models, vMsg = $('vMsg');
@@ -865,9 +821,9 @@ window.ModelViewer = {
   showModel(0);
 
   /* ---------- detail page ---------- */
-  const labels = { game:'Featured game', system:'Gameplay systems', model:'3D models' };
-  const anchors = { game:'game', system:'systems', model:'models' };
-  const lists = { game:S.games, system:S.systems, model:S.models };
+  const labels = { game:'Featured game', model:'3D models' };
+  const anchors = { game:'game', model:'models' };
+  const lists = { game:S.games, model:S.models };
   const dStage = document.createElement('div'); dStage.className = 'stage';
   dStage.innerHTML = '<div class="msg">Loading model…</div>';
   const dMsg = dStage.firstChild;
@@ -930,7 +886,7 @@ window.ModelViewer = {
   const home = $('home'), view = $('detailView');
   let onDetail = false;
   function route(){
-    const m = location.hash.match(/^#\/(game|system|model)\/(\d+)$/);
+    const m = location.hash.match(/^#\/(game|model)\/(\d+)$/);
     if (m){
       home.hidden = true; view.hidden = false; onDetail = true;
       renderDetail(m[1], parseInt(m[2], 10));
